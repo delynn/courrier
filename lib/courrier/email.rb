@@ -66,7 +66,7 @@ module Courrier
 
         # If you read this and know how to move this Rails-specific logic somewhere
         # else, e.g. `lib/courrier/railtie.rb`, open a PR ❤️
-        if defined?(Rails) && Rails.application
+        if defined?(Rails) && Rails.respond_to?(:application) && Rails.application
           subclass.include Rails.application.routes.url_helpers
         end
       end

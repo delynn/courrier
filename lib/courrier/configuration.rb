@@ -71,7 +71,11 @@ module Courrier
     private
 
     def default_email_path
-      defined?(Rails) ? Rails.root.join("app", "emails").to_s : File.join("courrier", "emails")
+      if defined?(Rails) && Rails.respond_to?(:root)
+        Rails.root.join("app", "emails").to_s
+      else
+        File.join("courrier", "emails")
+      end
     end
   end
 end

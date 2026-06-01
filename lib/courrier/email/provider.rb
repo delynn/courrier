@@ -80,7 +80,7 @@ module Courrier
       end
 
       def production?
-        defined?(Rails) && Rails.env.production?
+        defined?(Rails) && Rails.respond_to?(:env) && Rails.env.production?
       end
     end
   end

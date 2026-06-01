@@ -14,7 +14,11 @@ module Courrier
       private
 
       def default_destination
-        defined?(Rails) ? Rails.root.join("tmp", "courrier", "emails").to_s : File.join(Dir.tmpdir, "courrier", "emails")
+        if defined?(Rails) && Rails.respond_to?(:root)
+          Rails.root.join("tmp", "courrier", "emails").to_s
+        else
+          File.join(Dir.tmpdir, "courrier", "emails")
+        end
       end
     end
   end
