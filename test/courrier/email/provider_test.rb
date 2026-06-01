@@ -6,6 +6,10 @@ class TestCourrierEmailProvider < Minitest::Test
     Object.send(:remove_const, :Rails) if defined?(Rails)
   end
 
+  def teardown
+    Object.send(:remove_const, :Rails) if defined?(Rails)
+  end
+
   def test_raises_error_for_empty_provider
     provider = Courrier::Email::Provider.new(
       provider: "",
